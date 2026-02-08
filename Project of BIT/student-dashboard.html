@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div style="margin-bottom: 30px">
+          <h2 style="font-size: 20px"> EduLearn</h2>
+          <p style="font-size: 12px; opacity: 0.8; margin-top: 5px">
+            Student Portal
+          </p>
+        </div>
+        <ul class="sidebar-nav">
+          <li>
+            <a
+              href="student-dashboard.html"
+              class="active"
+              onclick="navigateTo('dashboard')"
+              > Dashboard</a
+            >
+          </li>
+          <li>
+            <a href="student-courses.html" onclick="navigateTo('courses')"
+              > My Courses</a
+            >
+          </li>
+          <li>
+            <a
+              href="student-assignments.html"
+              onclick="navigateTo('assignments')"
+              > Assignments</a
+            >
+          </li>
+          <li>
+            <a href="library.html" onclick="navigateTo('library')"
+              > E-Library</a
+            >
+          </li>
+          <li>
+            <a href="student-profile.html" onclick="navigateTo('profile')"
+              > Profile</a
+            >
+          </li>
+          <li>
+            <a href="announcements.html" onclick="navigateTo('announcements')"
+              > Announcements</a
+            >
+          </li>
+          <li>
+            <a onclick="logout()" style="cursor: pointer; color: #fbbf24"
+              >🚪 Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Header -->
+        <header style="justify-content: space-between">
+          <h1>Student Dashboard</h1>
+          <div class="user-menu">
+            <span id="userDisplay"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content">
+          <!-- Welcome Message -->
+          <div class="alert alert-info" id="welcomeAlert">
+            <span
+              > Welcome back! Check your assignments and announcements.</span
+            >
+          </div>
+
+          <!-- Stats Overview -->
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div style="font-size: 32px"></div>
+              <div class="stat-number" id="totalCourses">0</div>
+              <div class="stat-label">Active Courses</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size: 32px"></div>
+              <div class="stat-number" id="totalAssignments">0</div>
+              <div class="stat-label">Pending Assignments</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size: 32px"></div>
+              <div class="stat-number" id="avgGPA">0.0</div>
+              <div class="stat-label">Current GPA</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size: 32px"></div>
+              <div class="stat-number" id="completionRate">0%</div>
+              <div class="stat-label">Overall Progress</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="cards" style="margin: 30px 0">
+            <div style="grid-column: 1/-1">
+              <h2 class="section-title">Quick Actions</h2>
+            </div>
+            <button
+              class="card"
+              onclick="window.location.href = 'student-assignments.html'"
+              style="
+                border: none;
+                cursor: pointer;
+                background: linear-gradient(135deg, #fbbf24, #f59e0b);
+                color: white;
+                text-align: center;
+                padding: 40px;
+              "
+            >
+              <div style="font-size: 32px; margin-bottom: 10px">✏️</div>
+              <h3 style="color: white; margin-bottom: 5px">
+                Submit Assignment
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.8)">
+                Upload and manage your work
+              </p>
+            </button>
+            <button
+              class="card"
+              onclick="window.location.href = 'library.html'"
+              style="
+                border: none;
+                cursor: pointer;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                text-align: center;
+                padding: 40px;
+              "
+            >
+              <div style="font-size: 32px; margin-bottom: 10px">📖</div>
+              <h3 style="color: white; margin-bottom: 5px">Access E-Library</h3>
+              <p style="color: rgba(255, 255, 255, 0.8)">
+                Browse study materials
+              </p>
+            </button>
+            <button
+              class="card"
+              onclick="window.location.href = 'announcements.html'"
+              style="
+                border: none;
+                cursor: pointer;
+                background: linear-gradient(135deg, #2563eb, #1e3a8a);
+                color: white;
+                text-align: center;
+                padding: 40px;
+              "
+            >
+              <div style="font-size: 32px; margin-bottom: 10px"></div>
+              <h3 style="color: white; margin-bottom: 5px">
+                View Announcements
+              </h3>
+              <p style="color: rgba(255, 255, 255, 0.8)">
+                Stay updated with school news
+              </p>
+            </button>
+          </div>
+
+          <!-- Recent Announcements -->
+          <section style="margin: 40px 0">
+            <h2 class="section-title">Recent Announcements</h2>
+            <div id="announcementsContainer"></div>
+          </section>
+
+          <!-- Upcoming Assignments -->
+          <section style="margin: 40px 0">
+            <h2 class="section-title">Upcoming Assignments</h2>
+            <div id="assignmentsContainer"></div>
+          </section>
+
+          <!-- Current Courses -->
+          <section style="margin: 40px 0">
+            <h2 class="section-title">Your Courses</h2>
+            <div id="coursesContainer" class="cards"></div>
+          </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+          <p>&copy; 2026 EduLearn - Student Portal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      // Protect this page - only students can access
+      requireRole(["student"]);
+    </script>
+    <script src="js/auth.js"></script>
+    <script src="js/student-dashboard.js"></script>
+  </body>
+</html>

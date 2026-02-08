@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduLearn - School Portal & E-Library</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header Navigation -->
+    <header>
+      <h1> EduLearn</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Sign In</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Welcome to EduLearn</h1>
+      <p>Your Complete Digital Learning Platform & E-Library</p>
+      <div class="hero-buttons">
+        <button
+          onclick="window.location.href = 'login.html'"
+          class="btn btn-secondary"
+        >
+          Get Started
+        </button>
+        <button onclick="scrollToFeatures()" class="btn">Learn More</button>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Features Section -->
+      <section id="features">
+        <h2 class="section-title">Why Choose EduLearn?</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Comprehensive E-Library</h3>
+            <p>
+              Access thousands of study materials, textbooks, and resources
+              organized by subject. Search and download instantly.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Student Dashboard</h3>
+            <p>
+              Centralized hub for all your courses, assignments, grades, and
+              announcements in one place.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Course Management</h3>
+            <p>
+              Organized lessons with clear progression tracking. Submit
+              assignments and view feedback from instructors.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Announcements</h3>
+            <p>
+              Stay updated with important school announcements and
+              course-specific notices in real-time.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Student Profile</h3>
+            <p>
+              View your progress, grades, transcript, and personal information
+              all in your secure profile.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Secure Access</h3>
+            <p>
+              Role-based access control ensures only authorized users can access
+              specific features.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about">
+        <h2 class="section-title">About EduLearn</h2>
+        <div
+          style="
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          "
+        >
+          <p style="line-height: 1.8; color: #666; margin-bottom: 15px">
+            <strong>EduLearn</strong> is an innovative digital learning platform
+            designed specifically for high schools. It combines a comprehensive
+            student portal with a powerful e-library system, creating a complete
+            ecosystem for modern education.
+          </p>
+          <p style="line-height: 1.8; color: #666; margin-bottom: 15px">
+            Whether you're a student looking to enhance your learning experience
+            or an educator managing your classroom, EduLearn provides all the
+            tools you need. With intuitive interfaces, secure authentication,
+            and role-based access control, we ensure the right information
+            reaches the right people.
+          </p>
+          <h4 style="color: #1e3a8a; margin-top: 20px; margin-bottom: 10px">
+            Key Highlights:
+          </h4>
+          <ul style="margin-left: 20px; color: #666; line-height: 2">
+            <li>✓ All-in-one learning management system</li>
+            <li>✓ Vast digital library with categorized resources</li>
+            <li>✓ Real-time assignment tracking and submission</li>
+            <li>✓ Performance analytics and grade management</li>
+            <li>✓ Admin controls for platform management</li>
+            <li>✓ Mobile-responsive design</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section style="text-align: center; margin-top: 50px">
+        <h2 class="section-title">Ready to Get Started?</h2>
+        
+        <button
+          onclick="window.location.href = 'login.html'"
+          class="btn"
+          style="padding: 15px 40px; font-size: 18px"
+        >
+          Sign In Now
+        </button>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        &copy; 2026 EduLearn - Your Digital Learning Portal. All rights
+        reserved.
+      </p>
+    </footer>
+
+    <script>
+      function scrollToFeatures() {
+        document
+          .getElementById("features")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>

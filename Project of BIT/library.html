@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-Library - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div style="margin-bottom: 30px">
+          <h2 style="font-size: 20px">EduLearn</h2>
+          <p style="font-size: 12px; opacity: 0.8; margin-top: 5px">
+            Student Portal
+          </p>
+        </div>
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li><a href="student-courses.html"> My Courses</a></li>
+          <li><a href="student-assignments.html"> Assignments</a></li>
+          <li><a href="library.html" class="active"> E-Library</a></li>
+          <li><a href="student-profile.html"> Profile</a></li>
+          <li><a href="announcements.html"> Announcements</a></li>
+          <li>
+            <a onclick="logout()" style="cursor: pointer; color: #fbbf24"
+              > Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <div class="main-content">
+        <header style="justify-content: space-between">
+          <h1>E-Library</h1>
+          <div class="user-menu">
+            <span id="userDisplay"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="alert alert-info">
+            <span
+              >📚 Browse and download study materials. Search by subject or
+              resource type.</span
+            >
+          </div>
+
+          <!-- Search & Filter -->
+          <div
+            style="
+              margin-bottom: 30px;
+              display: flex;
+              gap: 15px;
+              flex-wrap: wrap;
+            "
+          >
+            <input
+              type="text"
+              id="searchResource"
+              placeholder="Search resources..."
+              style="flex: 1; min-width: 200px"
+            />
+            <select
+              id="filterSubject"
+              onchange="filterResources()"
+              style="
+                padding: 12px;
+                border: 1px solid #e5e7eb;
+                border-radius: 4px;
+              "
+            >
+              <option value="">All Subjects</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="literature">Literature</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="history">History</option>
+              <option value="biology">Biology</option>
+            </select>
+            <select
+              id="filterType"
+              onchange="filterResources()"
+              style="
+                padding: 12px;
+                border: 1px solid #e5e7eb;
+                border-radius: 4px;
+              "
+            >
+              <option value="">All Types</option>
+              <option value="PDF">PDF</option>
+              <option value="Video">Video</option>
+              <option value="Document">Document</option>
+            </select>
+          </div>
+
+          <!-- Resources Grid -->
+          <div id="resourcesContainer" class="cards"></div>
+
+          <!-- Subject Categories -->
+          <section style="margin-top: 50px">
+            <h2 class="section-title">Browse by Subject</h2>
+            <div class="cards">
+              <button
+                class="card"
+                onclick="filterBySubject('mathematics')"
+                style="border: none; cursor: pointer; text-align: center"
+              >
+                <div style="font-size: 32px; margin-bottom: 10px">📐</div>
+                <h3>Mathematics</h3>
+                <p style="color: #666; font-size: 14px">
+                  View all Mathematics resources
+                </p>
+              </button>
+              <button
+                class="card"
+                onclick="filterBySubject('literature')"
+                style="border: none; cursor: pointer; text-align: center"
+              >
+                <div style="font-size: 32px; margin-bottom: 10px">📖</div>
+                <h3>Literature</h3>
+                <p style="color: #666; font-size: 14px">
+                  View all Literature resources
+                </p>
+              </button>
+              <button
+                class="card"
+                onclick="filterBySubject('physics')"
+                style="border: none; cursor: pointer; text-align: center"
+              >
+                <div style="font-size: 32px; margin-bottom: 10px">🔬</div>
+                <h3>Physics</h3>
+                <p style="color: #666; font-size: 14px">
+                  View all Physics resources
+                </p>
+              </button>
+              <button
+                class="card"
+                onclick="filterBySubject('chemistry')"
+                style="border: none; cursor: pointer; text-align: center"
+              >
+                <div style="font-size: 32px; margin-bottom: 10px">⚗️</div>
+                <h3>Chemistry</h3>
+                <p style="color: #666; font-size: 14px">
+                  View all Chemistry resources
+                </p>
+              </button>
+              <button
+                class="card"
+                onclick="filterBySubject('history')"
+                style="border: none; cursor: pointer; text-align: center"
+              >
+                <div style="font-size: 32px; margin-bottom: 10px"></div>
+                <h3>History</h3>
+                <p style="color: #666; font-size: 14px">
+                  View all History resources
+                </p>
+              </button>
+              <button
+                class="card"
+                onclick="filterBySubject('biology')"
+                style="border: none; cursor: pointer; text-align: center"
+              >
+                <div style="font-size: 32px; margin-bottom: 10px"></div>
+                <h3>Biology</h3>
+                <p style="color: #666; font-size: 14px">
+                  View all Biology resources
+                </p>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <footer>
+          <p>&copy; 2026 EduLearn - Student Portal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["student"]);
+
+      let allResources = [];
+
+      function loadUserInfo() {
+        const user = getCurrentUser();
+        document.getElementById("userDisplay").textContent =
+          `Welcome, ${user.username}!`;
+      }
+
+      function loadResources() {
+        allResources = getResources();
+        renderResources(allResources);
+      }
+
+      function renderResources(resources) {
+        const container = document.getElementById("resourcesContainer");
+        container.innerHTML = "";
+
+        if (resources.length === 0) {
+          container.innerHTML =
+            '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">No resources found.</p>';
+          return;
+        }
+
+        resources.forEach((resource) => {
+          container.innerHTML += `
+          <div class="card">
+            <div style="font-size: 32px; margin-bottom: 10px;"></div>
+            <h3>${resource.title}</h3>
+            <p style="color: #666; margin-bottom: 10px; font-size: 14px;">
+              <strong>Subject:</strong> ${resource.subject}
+            </p>
+            <p style="color: #666; margin-bottom: 10px; font-size: 14px;">
+              <strong>Type:</strong> ${resource.type}
+            </p>
+            <p style="color: #999; font-size: 12px; margin-bottom: 15px;">
+               ${resource.downloads} downloads
+            </p>
+            <button class="btn btn-secondary" onclick="downloadResource('${resource.title}')">📥 Download</button>
+          </div>
+        `;
+        });
+      }
+
+      function filterResources() {
+        const search = document
+          .getElementById("searchResource")
+          .value.toLowerCase();
+        const subject = document
+          .getElementById("filterSubject")
+          .value.toLowerCase();
+        const type = document.getElementById("filterType").value;
+
+        let filtered = allResources;
+
+        if (search) {
+          filtered = filtered.filter((r) =>
+            r.title.toLowerCase().includes(search),
+          );
+        }
+
+        if (subject) {
+          filtered = filtered.filter(
+            (r) => r.subject.toLowerCase() === subject,
+          );
+        }
+
+        if (type) {
+          filtered = filtered.filter((r) => r.type === type);
+        }
+
+        renderResources(filtered);
+      }
+
+      function filterBySubject(subject) {
+        document.getElementById("filterSubject").value = subject;
+        document.getElementById("searchResource").value = "";
+        document.getElementById("filterType").value = "";
+        filterResources();
+      }
+
+      function downloadResource(title) {
+        alert(
+          ` Downloading: ${title}\n\nThe resource has been added to your downloads.`,
+        );
+      }
+    </script>
+    <script src="js/library.js"></script>
+  </body>
+</html>

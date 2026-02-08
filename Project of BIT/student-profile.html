@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Profile - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div style="margin-bottom: 30px">
+          <h2 style="font-size: 20px"> EduLearn</h2>
+          <p style="font-size: 12px; opacity: 0.8; margin-top: 5px">
+            Student Portal
+          </p>
+        </div>
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html"> Dashboard</a></li>
+          <li><a href="student-courses.html"> My Courses</a></li>
+          <li><a href="student-assignments.html"> Assignments</a></li>
+          <li><a href="library.html"> E-Library</a></li>
+          <li><a href="student-profile.html" class="active">Profile</a></li>
+          <li><a href="announcements.html"> Announcements</a></li>
+          <li>
+            <a onclick="logout()" style="cursor: pointer; color: #f0ae07"
+              >🚪 Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <div class="main-content">
+        <header style="justify-content: space-between">
+          <h1>Student Profile</h1>
+          <div class="user-menu">
+            <span id="userDisplay"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="alert alert-info">
+            <span
+              > View your profile information, academic performance, and
+              settings.</span
+            >
+          </div>
+
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 2fr;
+              gap: 30px;
+              margin-top: 30px;
+            "
+          >
+            <!-- Profile Info Card -->
+            <div
+              style="
+                background: white;
+                padding: 25px;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+              "
+            >
+              <div style="text-align: center; margin-bottom: 20px">
+                <div
+                  style="
+                    width: 100px;
+                    height: 100px;
+                    background: linear-gradient(135deg, #2563eb, #1e45b1);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 40px;
+                    margin: 0 auto;
+                    margin-bottom: 15px;
+                  "
+                >
+                  
+                </div>
+                <h3 id="studentName">John Doe</h3>
+                <p style="color: #666; margin: 5px 0">10A Grade</p>
+                <p style="color: #999; font-size: 14px; margin: 0">
+                  ID: STU-001
+                </p>
+              </div>
+
+              <div style="border-top: 1px solid #e5e7eb; padding-top: 20px">
+                <div
+                  style="
+                    margin-bottom: 15px;
+                    padding-bottom: 15px;
+                    border-bottom: 1px solid #e5e7eb;
+                  "
+                >
+                  <small style="color: #999">Email</small>
+                  <p id="studentEmail" style="margin: 5px 0; font-weight: 500">
+                    john.doe@school.com
+                  </p>
+                </div>
+                <div
+                  style="
+                    margin-bottom: 15px;
+                    padding-bottom: 15px;
+                    border-bottom: 1px solid #e5e7eb;
+                  "
+                >
+                  <small style="color: #999">Enrollment Date</small>
+                  <p style="margin: 5px 0; font-weight: 500">September 2025</p>
+                </div>
+                <div style="margin-bottom: 15px">
+                  <small style="color: #999">Status</small>
+                  <p style="margin: 5px 0; font-weight: 500">
+                    <span class="status-badge status-active">Active</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div>
+              <!-- Tabs -->
+              <div
+                style="
+                  display: flex;
+                  gap: 10px;
+                  margin-bottom: 20px;
+                  flex-wrap: wrap;
+                "
+              >
+                <button
+                  class="btn"
+                  onclick="switchProfileTab('grades')"
+                  id="gradesTab"
+                >
+                    Grades
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  onclick="switchProfileTab('transcript')"
+                  id="transcriptTab"
+                >
+                   Transcript
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  onclick="switchProfileTab('settings')"
+                  id="settingsTab"
+                >
+                   Settings
+                </button>
+              </div>
+
+              <!-- Grades Tab -->
+              <div id="gradesTab-content">
+                <h3 class="section-title" style="margin-top: 0">
+                  Academic Performance
+                </h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Grade</th>
+                      <th>Percentage</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody id="gradesTable"></tbody>
+                </table>
+
+                <div
+                  style="
+                    background: #f4f6f8;
+                    padding: 20px;
+                    border-radius: 8px;
+                    margin-top: 20px;
+                  "
+                >
+                  <h4 style="margin-bottom: 15px; color: #1e3a8a">
+                     Overall Statistics
+                  </h4>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(
+                        auto-fit,
+                        minmax(150px, 1fr)
+                      );
+                      gap: 15px;
+                    "
+                  >
+                    <div>
+                      <div
+                        style="
+                          font-size: 24px;
+                          font-weight: bold;
+                          color: #2563eb;
+                        "
+                        id="avgGrade"
+                      >
+                        A-
+                      </div>
+                      <p style="color: #666; margin-top: 5px; font-size: 14px">
+                        Average Grade
+                      </p>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 24px;
+                          font-weight: bold;
+                          color: #10b981;
+                        "
+                        id="totalGPA"
+                      >
+                        3.7
+                      </div>
+                      <p style="color: #666; margin-top: 5px; font-size: 14px">
+                        GPA
+                      </p>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 24px;
+                          font-weight: bold;
+                          color: #f59e0b;
+                        "
+                        id="avgPercentage"
+                      >
+                        86%
+                      </div>
+                      <p style="color: #666; margin-top: 5px; font-size: 14px">
+                        Average %
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transcript Tab -->
+              <div id="transcriptTab-content" style="display: none">
+                <h3 class="section-title" style="margin-top: 0">
+                  Academic Transcript
+                </h3>
+                <div class="alert alert-info">
+                  <span
+                    >📄 Your official academic transcript for the current
+                    academic year.</span
+                  >
+                </div>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Course</th>
+                      <th>Instructor</th>
+                      <th>Attendance</th>
+                      <th>Grade</th>
+                      <th>Credit Hours</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transcriptTable"></tbody>
+                </table>
+                <button class="btn btn-secondary" style="margin-top: 20px">
+                  📥 Download Transcript
+                </button>
+              </div>
+
+              <!-- Settings Tab -->
+              <div id="settingsTab-content" style="display: none">
+                <h3 class="section-title" style="margin-top: 0">
+                  Account Settings
+                </h3>
+
+                <div
+                  style="
+                    background: white;
+                    padding: 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                    margin-bottom: 20px;
+                  "
+                >
+                  <h4 style="margin-bottom: 15px; color: #1e3a8a">
+                    Change Password
+                  </h4>
+                  <div class="form-group">
+                    <label>Current Password:</label>
+                    <input
+                      type="password"
+                      placeholder="Enter current password"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label>New Password:</label>
+                    <input type="password" placeholder="Enter new password" />
+                  </div>
+                  <div class="form-group">
+                    <label>Confirm Password:</label>
+                    <input type="password" placeholder="Confirm new password" />
+                  </div>
+                  <button class="btn btn-secondary">🔄 Update Password</button>
+                </div>
+
+                <div
+                  style="
+                    background: white;
+                    padding: 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                    margin-bottom: 20px;
+                  "
+                >
+                  <h4 style="margin-bottom: 15px; color: #1e3a8a">
+                    📧 Notification Preferences
+                  </h4>
+                  <div style="margin-bottom: 15px">
+                    <input type="checkbox" id="emailNotif" checked />
+                    <label
+                      for="emailNotif"
+                      style="display: inline; margin-left: 8px"
+                      >Receive email notifications</label
+                    >
+                  </div>
+                  <div style="margin-bottom: 15px">
+                    <input type="checkbox" id="announceNotif" checked />
+                    <label
+                      for="announceNotif"
+                      style="display: inline; margin-left: 8px"
+                      >Notify for announcements</label
+                    >
+                  </div>
+                  <div style="margin-bottom: 15px">
+                    <input type="checkbox" id="assignNotif" checked />
+                    <label
+                      for="assignNotif"
+                      style="display: inline; margin-left: 8px"
+                      >Notify for new assignments</label
+                    >
+                  </div>
+                  <button class="btn btn-secondary">💾 Save Preferences</button>
+                </div>
+
+                <div
+                  style="
+                    background: #fff3cd;
+                    padding: 15px;
+                    border-radius: 8px;
+                    border-left: 4px solid #f59e0b;
+                  "
+                >
+                  <p style="margin: 0; color: #856404">
+                    ⚠️ <strong>Danger Zone:</strong> Once you delete your
+                    account, there is no going back. Please be certain.
+                  </p>
+                  <button class="btn btn-danger" style="margin-top: 10px">
+                    🗑️ Delete Account
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p>&copy; 2026 EduLearn - Student Portal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["student"]);
+
+      function loadUserInfo() {
+        const user = getCurrentUser();
+        document.getElementById("userDisplay").textContent =
+          `Welcome, ${user.username}!`;
+      }
+
+      function loadProfileData() {
+        const students = getStudents();
+        const student = students[0]; // For demo, use first student
+
+        if (student) {
+          document.getElementById("studentName").textContent = student.name;
+          document.getElementById("studentEmail").textContent = student.email;
+        }
+
+        loadGrades();
+        loadTranscript();
+      }
+
+      function loadGrades() {
+        const grades = getGrades();
+        const tbody = document.getElementById("gradesTable");
+        tbody.innerHTML = "";
+
+        let totalPercentage = 0;
+
+        grades.forEach((grade) => {
+          let remarks = "Excellent";
+          if (grade.percentage < 70) remarks = "Needs Improvement";
+          else if (grade.percentage < 80) remarks = "Good";
+          else if (grade.percentage < 90) remarks = "Very Good";
+
+          tbody.innerHTML += `
+          <tr>
+            <td>${grade.courseName}</td>
+            <td><strong>${grade.grade}</strong></td>
+            <td>${grade.percentage}%</td>
+            <td>${remarks}</td>
+          </tr>
+        `;
+          totalPercentage += grade.percentage;
+        });
+
+        const avgPercentage = Math.round(totalPercentage / grades.length);
+        document.getElementById("avgPercentage").textContent =
+          avgPercentage + "%";
+        document.getElementById("totalGPA").textContent = (
+          avgPercentage / 20
+        ).toFixed(1);
+      }
+
+      function loadTranscript() {
+        const courses = getCourses();
+        const tbody = document.getElementById("transcriptTable");
+        tbody.innerHTML = "";
+
+        courses.forEach((course) => {
+          const grades = getGrades().find((g) => g.courseId === course.id);
+          tbody.innerHTML += `
+          <tr>
+            <td>${course.title}</td>
+            <td>${course.instructor}</td>
+            <td>92%</td>
+            <td>${grades ? grades.grade : "N/A"}</td>
+            <td>3</td>
+          </tr>
+        `;
+        });
+      }
+
+      function switchProfileTab(tab) {
+        // Hide all tabs
+        document.getElementById("gradesTab-content").style.display = "none";
+        document.getElementById("transcriptTab-content").style.display = "none";
+        document.getElementById("settingsTab-content").style.display = "none";
+
+        // Update button styles
+        document.getElementById("gradesTab").className = "btn btn-secondary";
+        document.getElementById("transcriptTab").className =
+          "btn btn-secondary";
+        document.getElementById("settingsTab").className = "btn btn-secondary";
+
+        // Show selected tab
+        document.getElementById(tab + "Tab-content").style.display = "block";
+        document.getElementById(tab + "Tab").className = "btn";
+      }
+    </script>
+    <script src="js/student-profile.js"></script>
+  </body>
+</html>

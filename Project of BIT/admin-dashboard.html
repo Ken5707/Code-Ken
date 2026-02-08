@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div style="margin-bottom: 30px">
+          <h2 style="font-size: 20px"> EduLearn</h2>
+          <p style="font-size: 12px; opacity: 0.8; margin-top: 5px">
+            Admin Control Panel
+          </p>
+        </div>
+        <ul class="sidebar-nav">
+          <li>
+            <a href="admin-dashboard.html" class="active"> Dashboard</a>
+          </li>
+          <li><a href="#" onclick="switchTab('users')"> Manage Users</a></li>
+          <li>
+            <a href="#" onclick="switchTab('courses')"> Manage Courses</a>
+          </li>
+          <li>
+            <a href="#" onclick="switchTab('announcements')"
+              > Announcements</a
+            >
+          </li>
+          <li><a href="#" onclick="switchTab('reports')"> Reports</a></li>
+          <li>
+            <a href="#" onclick="switchTab('library')"> Manage Library</a>
+          </li>
+          <li>
+            <a onclick="logout()" style="cursor: pointer; color: #fbbf24"
+              >🚪 Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Header -->
+        <header style="justify-content: space-between">
+          <h1>Administrator Dashboard</h1>
+          <div class="user-menu">
+            <span id="userDisplay"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content">
+          <!-- Dashboard Tab (Default) -->
+          <div id="dashboardTab">
+            <div class="alert alert-info">
+              <span
+                > Welcome to Admin Control Panel. Manage all platform
+                resources and users from here.</span
+              >
+            </div>
+
+            <!-- System Stats -->
+            <div class="dashboard-grid">
+              <div class="stat-card">
+                <div style="font-size: 32px"></div>
+                <div class="stat-number" id="totalStudents">0</div>
+                <div class="stat-label">Active Students</div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size: 32px"></div>
+                <div class="stat-number" id="totalCoursesAdmin">0</div>
+                <div class="stat-label">Courses</div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size: 32px"></div>
+                <div class="stat-number" id="totalResources">0</div>
+                <div class="stat-label">Library Resources</div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size: 32px"></div>
+                <div class="stat-number" id="totalAnnouncements">0</div>
+                <div class="stat-label">Announcements</div>
+              </div>
+            </div>
+
+            <!-- System Overview -->
+            <section style="margin: 40px 0">
+              <h2 class="section-title">System Overview</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Platform Status</td>
+                    <td>All Systems Operational</td>
+                    <td>
+                      <span class="status-badge status-active">Online</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Database Sync</td>
+                    <td>Last synced 5 minutes ago</td>
+                    <td>
+                      <span class="status-badge status-active">Synced</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>User Sessions</td>
+                    <td>2 active sessions</td>
+                    <td>
+                      <span class="status-badge status-active">Normal</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Backup Status</td>
+                    <td>Last backup Feb 07, 2026</td>
+                    <td>
+                      <span class="status-badge status-completed"
+                        >Completed</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <!-- Recent Activities -->
+            <section style="margin: 40px 0">
+              <h2 class="section-title">Recent System Activities</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Activity</th>
+                    <th>User</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>New assignment created</td>
+                    <td>Chapter 5 Exercises</td>
+                    <td>Today 10:30 AM</td>
+                    <td>
+                      <span class="status-badge status-active">Success</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Student enrolled in course</td>
+                    <td>Mathematics 101</td>
+                    <td>Today 09:15 AM</td>
+                    <td>
+                      <span class="status-badge status-active">Success</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Resource uploaded</td>
+                    <td>Calculus Study Guide</td>
+                    <td>Feb 06, 3:45 PM</td>
+                    <td>
+                      <span class="status-badge status-active">Success</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Announcement published</td>
+                    <td>School Closure Notice</td>
+                    <td>Feb 06, 2:20 PM</td>
+                    <td>
+                      <span class="status-badge status-active">Success</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+
+          <!-- Users Tab -->
+          <div id="usersTab" style="display: none">
+            <h2 class="section-title">Manage Users</h2>
+            <div style="margin-bottom: 20px">
+              <button class="btn btn-secondary" onclick="openUserModal()">
+                ➕ Add New User
+              </button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Grade</th>
+                  <th>Enrolled Courses</th>
+                  <th>GPA</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Courses Tab -->
+          <div id="coursesTab" style="display: none">
+            <h2 class="section-title">Manage Courses</h2>
+            <div style="margin-bottom: 20px">
+              <button class="btn btn-secondary" onclick="openCourseModal()">
+                ➕ Add New Course
+              </button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Course Title</th>
+                  <th>Instructor</th>
+                  <th>Students</th>
+                  <th>Progress</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="coursesTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Announcements Tab -->
+          <div id="announcementsTab" style="display: none">
+            <h2 class="section-title">Create & Manage Announcements</h2>
+            <div
+              style="
+                background: white;
+                padding: 25px;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+                margin-bottom: 30px;
+              "
+            >
+              <div class="form-group">
+                <label for="annTitle">Title:</label>
+                <input
+                  type="text"
+                  id="annTitle"
+                  placeholder="Announcement title"
+                />
+              </div>
+              <div class="form-group">
+                <label for="annContent">Content:</label>
+                <textarea
+                  id="annContent"
+                  rows="5"
+                  placeholder="Announcement content"
+                ></textarea>
+              </div>
+              <div class="form-group">
+                <label for="annPriority">Priority:</label>
+                <select id="annPriority">
+                  <option value="normal">Normal</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary" onclick="publishAnnouncement()">
+                 Publish Announcement
+              </button>
+            </div>
+
+            <h3 class="section-title">Recent Announcements</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Date</th>
+                  <th>Priority</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="announcementsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Reports Tab -->
+          <div id="reportsTab" style="display: none">
+            <h2 class="section-title">System Reports</h2>
+            <div class="cards">
+              <div class="card">
+                <h3> Student Performance Report</h3>
+                <p>
+                  View detailed analytics on student performance, grades, and
+                  engagement metrics.
+                </p>
+                <button
+                  class="btn btn-small"
+                  onclick="alert('Generating report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="card">
+                <h3> Course Analytics</h3>
+                <p>
+                  Track course enrollments, completion rates, and student
+                  satisfaction metrics.
+                </p>
+                <button
+                  class="btn btn-small"
+                  onclick="alert('Generating report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="card">
+                <h3> User Activity Report</h3>
+                <p>
+                  Monitor user login patterns and platform usage statistics.
+                </p>
+                <button
+                  class="btn btn-small"
+                  onclick="alert('Generating report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+              <div class="card">
+                <h3>Library Usage Report</h3>
+                <p>Track resource downloads and most accessed materials.</p>
+                <button
+                  class="btn btn-small"
+                  onclick="alert('Generating report...')"
+                >
+                  Generate Report
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Library Tab -->
+          <div id="libraryTab" style="display: none">
+            <h2 class="section-title">Manage E-Library</h2>
+            <div style="margin-bottom: 20px">
+              <button class="btn btn-secondary" onclick="openResourceModal()">
+                ➕ Add Resource
+              </button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Subject</th>
+                  <th>Type</th>
+                  <th>Downloads</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="libraryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+          <p>
+            &copy; 2026 EduLearn - Admin Control Panel. All rights reserved.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      // Protect this page - only admins can access
+      requireRole(["admin"]);
+
+      // Load user info
+      function loadUserInfo() {
+        const user = getCurrentUser();
+        document.getElementById("userDisplay").textContent =
+          `Admin: ${user.username}`;
+      }
+
+      // Load dashboard data
+      function loadDashboardData() {
+        const students = getStudents();
+        const courses = getCourses();
+        const resources = getResources();
+        const announcements = getAnnouncements();
+
+        document.getElementById("totalStudents").textContent = students.length;
+        document.getElementById("totalCoursesAdmin").textContent =
+          courses.length;
+        document.getElementById("totalResources").textContent =
+          resources.length;
+        document.getElementById("totalAnnouncements").textContent =
+          announcements.length;
+
+        // Load tables when tabs are switched
+        loadStudentsTable();
+        loadCoursesTable();
+        loadAnnouncementsTable();
+        loadLibraryTable();
+      }
+
+      function loadStudentsTable() {
+        const students = getStudents();
+        const tbody = document.getElementById("studentsTableBody");
+        tbody.innerHTML = "";
+
+        students.forEach((student) => {
+          tbody.innerHTML += `
+          <tr>
+            <td>${student.name}</td>
+            <td>${student.email}</td>
+            <td>${student.grade}</td>
+            <td>${student.enrolledCourses}</td>
+            <td>${student.gpa.toFixed(1)}</td>
+            <td>
+              <button class="btn btn-small" onclick="alert('Edit user: ${student.name}')">Edit</button>
+              <button class="btn btn-small btn-danger" onclick="alert('Delete user: ${student.name}')">Delete</button>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      function loadCoursesTable() {
+        const courses = getCourses();
+        const tbody = document.getElementById("coursesTableBody");
+        tbody.innerHTML = "";
+
+        courses.forEach((course) => {
+          tbody.innerHTML += `
+          <tr>
+            <td>${course.title}</td>
+            <td>${course.instructor}</td>
+            <td>${course.students}</td>
+            <td>
+              <div class="progress-bar" style="width: 100px;">
+                <div class="progress-fill" style="width: ${course.progress}%"></div>
+              </div>
+              ${course.progress}%
+            </td>
+            <td><span class="status-badge status-active">${course.status}</span></td>
+            <td>
+              <button class="btn btn-small" onclick="alert('Edit course: ${course.title}')">Edit</button>
+              <button class="btn btn-small btn-danger" onclick="alert('Delete course: ${course.title}')">Delete</button>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      function loadAnnouncementsTable() {
+        const announcements = getAnnouncements();
+        const tbody = document.getElementById("announcementsTableBody");
+        tbody.innerHTML = "";
+
+        announcements.forEach((announcement) => {
+          const priorityClass =
+            announcement.priority === "high"
+              ? "status-pending"
+              : "status-completed";
+          tbody.innerHTML += `
+          <tr>
+            <td>${announcement.title}</td>
+            <td>${announcement.date}</td>
+            <td><span class="status-badge ${priorityClass}">${announcement.priority}</span></td>
+            <td>
+              <button class="btn btn-small" onclick="alert('Edit announcement: ${announcement.title}')">Edit</button>
+              <button class="btn btn-small btn-danger" onclick="alert('Delete announcement: ${announcement.title}')">Delete</button>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      function loadLibraryTable() {
+        const resources = getResources();
+        const tbody = document.getElementById("libraryTableBody");
+        tbody.innerHTML = "";
+
+        resources.forEach((resource) => {
+          tbody.innerHTML += `
+          <tr>
+            <td>${resource.title}</td>
+            <td>${resource.subject}</td>
+            <td>${resource.type}</td>
+            <td>${resource.downloads}</td>
+            <td>
+              <button class="btn btn-small" onclick="alert('Edit resource: ${resource.title}')">Edit</button>
+              <button class="btn btn-small btn-danger" onclick="alert('Delete resource: ${resource.title}')">Delete</button>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      function switchTab(tabName) {
+        // Hide all tabs
+        document.getElementById("dashboardTab").style.display = "none";
+        document.getElementById("usersTab").style.display = "none";
+        document.getElementById("coursesTab").style.display = "none";
+        document.getElementById("announcementsTab").style.display = "none";
+        document.getElementById("reportsTab").style.display = "none";
+        document.getElementById("libraryTab").style.display = "none";
+
+        // Show selected tab
+        document.getElementById(tabName + "Tab").style.display = "block";
+
+        // Scroll to top
+        window.scrollTo(0, 0);
+      }
+
+      function openUserModal() {
+        alert(
+          "User creation modal - this would contain a form to add a new user",
+        );
+      }
+
+      function openCourseModal() {
+        alert(
+          "Course creation modal - this would contain a form to add a new course",
+        );
+      }
+
+      function openResourceModal() {
+        alert(
+          "Resource upload modal - this would contain a form to upload a new resource",
+        );
+      }
+
+      function publishAnnouncement() {
+        const title = document.getElementById("annTitle").value;
+        const content = document.getElementById("annContent").value;
+        const priority = document.getElementById("annPriority").value;
+
+        if (!title || !content) {
+          alert("Please fill in all fields");
+          return;
+        }
+
+        addAnnouncement(title, content, priority);
+        alert("Announcement published successfully!");
+
+        // Clear form
+        document.getElementById("annTitle").value = "";
+        document.getElementById("annContent").value = "";
+        document.getElementById("annPriority").value = "normal";
+
+        // Reload table
+        loadAnnouncementsTable();
+      }
+    </script>
+    <script src="js/admin-dashboard.js"></script>
+  </body>
+</html>

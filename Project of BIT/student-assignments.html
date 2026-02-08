@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignments - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div style="margin-bottom: 30px">
+          <h2 style="font-size: 20px"> EduLearn</h2>
+          <p style="font-size: 12px; opacity: 0.8; margin-top: 5px">
+            Student Portal
+          </p>
+        </div>
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html"> Dashboard</a></li>
+          <li><a href="student-courses.html"> My Courses</a></li>
+          <li>
+            <a href="student-assignments.html" class="active"> Assignments</a>
+          </li>
+          <li><a href="library.html">E-Library</a></li>
+          <li><a href="student-profile.html"> Profile</a></li>
+          <li><a href="announcements.html"> Announcements</a></li>
+          <li>
+            <a onclick="logout()" style="cursor: pointer; color: white"
+              > Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <div class="main-content">
+        <header style="justify-content: space-between">
+          <h1>Assignments</h1>
+          <div class="user-menu">
+            <span id="userDisplay"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="alert alert-info">
+            <span
+              > Submit your assignments here. Click on an assignment to view
+              details and upload your work.</span
+            >
+          </div>
+
+          <!-- Filter Tabs -->
+          <div
+            style="
+              margin-bottom: 30px;
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="btn" onclick="filterTab('all')" id="tabAll">
+              All Assignments
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="filterTab('pending')"
+              id="tabPending"
+            >
+               Pending
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="filterTab('submitted')"
+              id="tabSubmitted"
+            >
+               Submitted
+            </button>
+          </div>
+
+          <!-- Assignments Table -->
+          <table>
+            <thead>
+              <tr>
+                <th>Assignment</th>
+                <th>Course</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="assignmentsBody"></tbody>
+          </table>
+
+          <!-- Assignment Detail Modal -->
+          <div
+            id="assignmentModal"
+            style="
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: rgba(0, 0, 0, 0.5);
+              z-index: 1000;
+              align-items: center;
+              justify-content: center;
+              overflow-y: auto;
+              padding: 20px;
+            "
+          >
+            <div
+              style="
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                max-width: 600px;
+                width: 100%;
+                margin: auto;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 20px;
+                "
+              >
+                <h2 id="assignmentTitle"></h2>
+                <button
+                  onclick="closeAssignmentModal()"
+                  style="
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    cursor: pointer;
+                  "
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div id="assignmentDetails"></div>
+
+              <div style="margin-top: 25px">
+                <h4 style="margin-bottom: 15px; color: #1e3a8a">
+                  Submit Your Work
+                </h4>
+                <div class="form-group">
+                  <label for="fileUpload">Choose file:</label>
+                  <input type="file" id="fileUpload" />
+                </div>
+                <div class="form-group">
+                  <label for="submissionNotes">Notes (optional):</label>
+                  <textarea
+                    id="submissionNotes"
+                    rows="3"
+                    placeholder="Add any notes about your submission..."
+                  ></textarea>
+                </div>
+                <button class="btn btn-secondary" onclick="submitAssignment()">
+                  Submit Assignment
+                </button>
+              </div>
+
+              <button
+                class="btn"
+                onclick="closeAssignmentModal()"
+                style="margin-top: 15px; width: 100%"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p>&copy; 2026 EduLearn - Student Portal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["student"]);
+
+      let allAssignments = [];
+      let currentAssignment = null;
+
+      function loadUserInfo() {
+        const user = getCurrentUser();
+        document.getElementById("userDisplay").textContent =
+          `Welcome, ${user.username}!`;
+      }
+
+      function loadAssignments() {
+        allAssignments = getAssignments();
+        renderAssignments("all");
+      }
+
+      function renderAssignments(filter) {
+        let assignments = allAssignments;
+
+        if (filter === "pending") {
+          assignments = assignments.filter((a) => !a.submitted);
+        } else if (filter === "submitted") {
+          assignments = assignments.filter((a) => a.submitted);
+        }
+
+        const tbody = document.getElementById("assignmentsBody");
+        tbody.innerHTML = "";
+
+        if (assignments.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #666;">No assignments found.</td></tr>';
+          return;
+        }
+
+        assignments.forEach((assignment) => {
+          const course = getCourseById(assignment.courseId);
+          const courseName = course ? course.title : "Unknown Course";
+          const statusClass = assignment.submitted
+            ? "status-completed"
+            : "status-pending";
+          const statusText = assignment.submitted
+            ? " Submitted"
+            : " Pending";
+
+          tbody.innerHTML += `
+          <tr>
+            <td>${assignment.title}</td>
+            <td>${courseName}</td>
+            <td>${assignment.dueDate}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+            <td>
+              <button class="btn btn-small" onclick="openAssignmentModal(${assignment.id})">View & Submit</button>
+            </td>
+          </tr>
+        `;
+        });
+      }
+
+      function filterTab(filter) {
+        // Update tab styling
+        document.getElementById("tabAll").className =
+          filter === "all" ? "btn" : "btn btn-secondary";
+        document.getElementById("tabPending").className =
+          filter === "pending" ? "btn" : "btn btn-secondary";
+        document.getElementById("tabSubmitted").className =
+          filter === "submitted" ? "btn" : "btn btn-secondary";
+
+        renderAssignments(filter);
+      }
+
+      function openAssignmentModal(assignmentId) {
+        currentAssignment = allAssignments.find((a) => a.id == assignmentId);
+        if (!currentAssignment) return;
+
+        const course = getCourseById(currentAssignment.courseId);
+        const courseName = course ? course.title : "Unknown Course";
+
+        document.getElementById("assignmentTitle").textContent =
+          currentAssignment.title;
+
+        let details = `
+        <div style="background: #f4f6f8; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+          <p><strong> Course:</strong> ${courseName}</p>
+          <p><strong>Due Date:</strong> ${currentAssignment.dueDate}</p>
+          <p><strong>Status:</strong> 
+            <span class="status-badge ${currentAssignment.submitted ? "status-completed" : "status-pending"}">
+              ${currentAssignment.submitted ? " Submitted" : " Pending"}
+            </span>
+          </p>
+        </div>
+        
+        <div>
+          <h4 style="margin-bottom: 10px; color: #1e3a8a;"> Assignment Details</h4>
+          <p style="color: #666; line-height: 1.6;">
+            Complete this assignment and submit your work before the due date. 
+            Ensure your submission meets all the requirements specified in the course.
+          </p>
+        </div>
+      `;
+
+        document.getElementById("assignmentDetails").innerHTML = details;
+        document.getElementById("assignmentModal").style.display = "flex";
+      }
+
+      function closeAssignmentModal() {
+        document.getElementById("assignmentModal").style.display = "none";
+        document.getElementById("fileUpload").value = "";
+        document.getElementById("submissionNotes").value = "";
+      }
+
+      function submitAssignment() {
+        if (!currentAssignment) return;
+
+        const file = document.getElementById("fileUpload").value;
+        const notes = document.getElementById("submissionNotes").value;
+
+        if (!file) {
+          alert("Please choose a file to upload");
+          return;
+        }
+
+        // Update assignment status
+        updateAssignmentStatus(currentAssignment.id, true);
+
+        alert(
+          ` Assignment "${currentAssignment.title}" submitted successfully!`,
+        );
+
+        // Reload and close modal
+        loadAssignments();
+        closeAssignmentModal();
+      }
+    </script>
+    <script src="js/student-assignments.js"></script>
+  </body>
+</html>

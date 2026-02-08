@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-card">
+        <h1> EduLearn</h1>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label>Select Your Role:</label>
+            <div class="role-selector">
+              <div class="role-option" onclick="selectRole('student')">
+                <div style="font-size: 24px; margin-bottom: 5px"></div>
+                <div>Student</div>
+              </div>
+              <div class="role-option" onclick="selectRole('admin')">
+                <div style="font-size: 24px; margin-bottom: 5px"></div>
+                <div>Administrator</div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Admin Login -->
+          <a href="login-admin.html" style="text-decoration: none;">
+            <div class="role-option" style="cursor: pointer; transition: all 0.3s ease; background: #fef2f2; border: 2px solid #dc2626; border-radius: 8px; padding: 30px 20px; text-align: center;">
+              <div style="font-size: 40px; margin-bottom: 10px;">👨‍💼</div>
+              <div style="font-size: 18px; font-weight: 600; color: #991b1b;\">Administrator</div>
+              <div style="font-size: 12px; color: #666; margin-top: 8px;">Manage platform & users</div>
+            </div>
+          </a>
+        </div>
+
+        <p
+          style="
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+          "
+        >
+          Back to <a href="index.html" style="color: #2563eb">Home</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

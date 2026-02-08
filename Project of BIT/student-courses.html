@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Courses - EduLearn</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div style="margin-bottom: 30px">
+          <h2 style="font-size: 20px"> EduLearn</h2>
+          <p style="font-size: 12px; opacity: 0.8; margin-top: 5px">
+            Student Portal
+          </p>
+        </div>
+        <ul class="sidebar-nav">
+          <li><a href="student-dashboard.html">Dashboard</a></li>
+          <li>
+            <a href="student-courses.html" class="active"> My Courses</a>
+          </li>
+          <li><a href="student-assignments.html"> Assignments</a></li>
+          <li><a href="library.html"> E-Library</a></li>
+          <li><a href="student-profile.html"> Profile</a></li>
+          <li><a href="announcements.html"> Announcements</a></li>
+          <li>
+            <a onclick="logout()" style="cursor: pointer; color: #fbbf24"
+              >🚪 Logout</a
+            >
+          </li>
+        </ul>
+      </aside>
+
+      <div class="main-content">
+        <header style="justify-content: space-between">
+          <h1>My Courses</h1>
+          <div class="user-menu">
+            <span id="userDisplay"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+          </div>
+        </header>
+
+        <div class="content">
+          <div class="alert alert-info">
+            <span
+              > Browse and manage your enrolled courses. Click on a course to
+              view lessons and materials.</span
+            >
+          </div>
+
+          <!-- Filter & Search -->
+          <div style="margin-bottom: 30px; display: flex; gap: 15px">
+            <input
+              type="text"
+              id="searchCourse"
+              placeholder="Search courses..."
+              style="flex: 1; max-width: 300px"
+            />
+            <select
+              id="filterStatus"
+              onchange="filterCourses()"
+              style="
+                padding: 12px;
+                border: 1px solid #e5e7eb;
+                border-radius: 4px;
+              "
+            >
+              <option value="">All Courses</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+
+          <!-- Courses Grid -->
+          <div id="coursesContainer" class="cards"></div>
+
+          <!-- Course Modal -->
+          <div
+            id="courseModal"
+            style="
+              display: none;
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: rgba(0, 0, 0, 0.5);
+              z-index: 1000;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div
+              style="
+                background: white;
+                padding: 30px;
+                border-radius: 8px;
+                max-width: 600px;
+                width: 90%;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  margin-bottom: 20px;
+                "
+              >
+                <h2 id="courseTitle"></h2>
+                <button
+                  onclick="closeModal()"
+                  style="
+                    background: none;
+                    border: none;
+                    font-size: 24px;
+                    cursor: pointer;
+                  "
+                >
+                  ✕
+                </button>
+              </div>
+              <div id="courseDetails"></div>
+              <div style="margin-top: 20px; display: flex; gap: 10px">
+                <button class="btn" onclick="closeModal()">Close</button>
+                <button
+                  class="btn btn-secondary"
+                  onclick="alert('Downloading course materials...')"
+                >
+                  📥 Download Materials
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <p>&copy; 2026 EduLearn - Student Portal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      requireRole(["student"]);
+
+      let currentCourses = [];
+
+      function loadUserInfo() {
+        const user = getCurrentUser();
+        document.getElementById("userDisplay").textContent =
+          `Welcome, ${user.username}!`;
+      }
+
+      function loadCourses() {
+        currentCourses = getCourses();
+        renderCourses(currentCourses);
+      }
+
+      function renderCourses(courses) {
+        const container = document.getElementById("coursesContainer");
+        container.innerHTML = "";
+
+        if (courses.length === 0) {
+          container.innerHTML =
+            '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">No courses found.</p>';
+          return;
+        }
+
+        courses.forEach((course) => {
+          const statusColor =
+            course.progress >= 75
+              ? "#10b981"
+              : course.progress >= 50
+                ? "#f59e0b"
+                : "#2563eb";
+          container.innerHTML += `
+          <div class="card" onclick="openCourseModal('${course.id}', '${course.title}', '${course.instructor}', '${course.progress}', '${course.students}')">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+              <h3>${course.title}</h3>
+              <span class="status-badge status-active">${course.progress}%</span>
+            </div>
+            <p style="color: #666; margin-bottom: 10px;"><strong> Instructor:</strong> ${course.instructor}</p>
+            <div style="margin-bottom: 15px;">
+              <div style="font-size: 12px; margin-bottom: 5px; color: #666;">Progress</div>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: ${course.progress}%; background: ${statusColor};"></div>
+              </div>
+            </div>
+            <div class="card-stats">
+              <span> ${course.students} students</span>
+              <span> ${course.status}</span>
+            </div>
+            <button class="btn btn-small" style="margin-top: 15px; width: 100%;">View Course</button>
+          </div>
+        `;
+        });
+      }
+
+      function openCourseModal(id, title, instructor, progress, students) {
+        const modal = document.getElementById("courseModal");
+        document.getElementById("courseTitle").textContent = title;
+
+        const assignments = getAssignments().filter((a) => a.courseId == id);
+
+        let details = `
+        <div style="margin-bottom: 20px;">
+          <p><strong> Instructor:</strong> ${instructor}</p>
+          <p><strong> Progress:</strong> ${progress}%</p>
+          <p><strong> Enrolled Students:</strong> ${students}</p>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <h4 style="margin-bottom: 10px; color: #1e3a8a;">Course Progress</h4>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${progress}%"></div>
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+          <h4 style="margin-bottom: 10px; color: #1e3a8a;">Related Assignments (${assignments.length})</h4>
+      `;
+
+        if (assignments.length === 0) {
+          details +=
+            '<p style="color: #666; font-size: 14px;">No assignments for this course.</p>';
+        } else {
+          assignments.forEach((a) => {
+            details += `
+            <div style="background: #f4f6f8; padding: 10px; border-radius: 4px; margin-bottom: 10px;">
+              <strong>${a.title}</strong>
+              <p style="font-size: 12px; color: #666;">Due: ${a.dueDate}</p>
+              <span class="status-badge ${a.submitted ? "status-completed" : "status-pending"}" style="font-size: 11px;">
+                ${a.submitted ? "✓ Submitted" : "⏳ Pending"}
+              </span>
+            </div>
+          `;
+          });
+        }
+
+        details += "</div>";
+        document.getElementById("courseDetails").innerHTML = details;
+        modal.style.display = "flex";
+      }
+
+      function closeModal() {
+        document.getElementById("courseModal").style.display = "none";
+      }
+
+      function filterCourses() {
+        const status = document.getElementById("filterStatus").value;
+        const search = document
+          .getElementById("searchCourse")
+          .value.toLowerCase();
+
+        let filtered = currentCourses;
+
+        if (status) {
+          filtered = filtered.filter((c) => c.status === status);
+        }
+
+        if (search) {
+          filtered = filtered.filter((c) =>
+            c.title.toLowerCase().includes(search),
+          );
+        }
+
+        renderCourses(filtered);
+      }
+    </script>
+    <script src="js/student-courses.js"></script>
+  </body>
+</html>
